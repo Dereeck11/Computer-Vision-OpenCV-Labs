@@ -1,0 +1,1 @@
+Actividad complementaria de cuatro partes.\nNo contiene soluciones ni debe guardar imágenes: los resultados se visualizan en el cuaderno.\nRequiere Python con opencv-python, numpy y matplotlib.\n

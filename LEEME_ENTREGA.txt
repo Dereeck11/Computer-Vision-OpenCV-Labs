@@ -1,0 +1,17 @@
+ENTREGA: EJERCICIOS DE VISIÓN POR COMPUTADORA
+
+Cuadernos incluidos:
+- actividad_1_procesamiento_completa.ipynb
+- actividad_2_contornos_completa.ipynb
+- actividad_3_reconocimiento_completa.ipynb
+
+Resultados verificados:
+- Contornos externos: 6
+- Coincidencia de plantilla: valor mínimo 0.0001, ubicación (500, 250)
+- Rostros detectados: 3
+
+Evidencias incluidas: 01_procesamiento.jpg, 02_contornos.jpg,
+03_plantilla.jpg y 04_rostros_detectados.jpg.
+
+Abra este directorio en Jupyter y ejecute cada cuaderno en orden.
+Se requiere un entorno de Python con opencv-python y matplotlib.
