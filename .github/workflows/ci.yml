@@ -1,0 +1,47 @@
+name: Computer Vision Labs CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  validate-notebooks:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Validate Jupyter Notebooks, Haar Cascade XML and README assets
+        run: |
+          python - << 'EOF'
+          import json, os, re, sys, xml.etree.ElementTree as ET
+          errors = []
+          nbs = 0
+          for fn in os.listdir("."):
+              if fn.endswith(".ipynb"):
+                  nbs += 1
+                  with open(fn, encoding="utf-8") as fh:
+                      nb = json.load(fh)
+                  if "cells" not in nb or len(nb["cells"]) == 0:
+                      errors.append(f"Empty notebook: {fn}")
+              elif fn.endswith(".xml"):
+                  ET.parse(fn)
+          with open("README.md", encoding="utf-8") as fh:
+              readme = fh.read()
+          for m in re.finditer(r"!?\[[^\]]*\]\(([^)]+)\)", readme):
+              link = m.group(1)
+              if not link.startswith(("http", "#")) and not os.path.exists(link):
+                  errors.append(f"Broken README link: {link}")
+          print(f"Validated {nbs} notebooks and Haar cascade XML.")
+          if errors:
+              for e in errors:
+                  print("ERROR:", e)
+              sys.exit(1)
+          EOF
